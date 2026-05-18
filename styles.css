@@ -1,0 +1,215 @@
+/* ── Geet floating panel ───────────────────────────────────────────────────── */
+
+#geet-root {
+  all: initial;
+  font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+}
+
+#geet-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  width: 300px;
+  z-index: 2147483647;
+  background: rgba(20, 20, 28, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 0.5px rgba(255, 255, 255, 0.06) inset;
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+
+#geet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 12px 16px;
+  cursor: move;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#geet-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, #4fc3f7, #81c784);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#geet-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+#geet-minimize-btn {
+  all: unset;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+#geet-minimize-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Body ────────────────────────────────────────────────────────────────────── */
+
+#geet-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Language row ────────────────────────────────────────────────────────────── */
+
+#geet-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lang-pill {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+  min-width: 32px;
+  text-align: center;
+}
+
+#geet-swap-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transition: background 0.15s, transform 0.15s;
+  display: flex;
+  align-items: center;
+}
+
+#geet-swap-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.08);
+}
+
+/* ── Toggle button ───────────────────────────────────────────────────────────── */
+
+#geet-toggle-btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+
+#geet-toggle-btn.geet-btn--idle {
+  background: linear-gradient(135deg, #1a73e8, #34a853);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(26, 115, 232, 0.35);
+}
+
+#geet-toggle-btn.geet-btn--idle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(26, 115, 232, 0.5);
+}
+
+#geet-toggle-btn.geet-btn--active {
+  background: linear-gradient(135deg, #ea4335, #fbbc04);
+  color: #fff;
+  animation: geet-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes geet-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.5); }
+  50%       { box-shadow: 0 0 0 8px rgba(234, 67, 53, 0); }
+}
+
+/* ── Output boxes ────────────────────────────────────────────────────────────── */
+
+#geet-output {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.geet-box-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  padding-left: 2px;
+}
+
+.geet-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 52px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  word-break: break-word;
+}
+
+.geet-box--translated {
+  background: rgba(79, 195, 247, 0.08);
+  border-color: rgba(79, 195, 247, 0.2);
+  color: #90caf9;
+}
+
+.geet-placeholder {
+  color: rgba(255, 255, 255, 0.22);
+  font-size: 13px;
+  font-style: italic;
+}
+
+#geet-divider {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.25);
+  margin: 2px 0;
+}
+
+/* ── Status ──────────────────────────────────────────────────────────────────── */
+
+#geet-status {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+  min-height: 14px;
+}
